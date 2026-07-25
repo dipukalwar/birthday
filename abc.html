@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 12th Birthday!</title>
+  <style>
+    :root {
+      --primary-color: #ff6b81;
+      --secondary-color: #70a1ff;
+      --accent-color: #ffeaa7;
+      --text-color: #2f3542;
+      --bg-color: #f7f1e3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    header {
+      padding: 60px 20px 40px;
+      background: linear-gradient(135deg, #ff9ff3, #feca57);
+      color: white;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    p.subtitle {
+      font-size: 1.3rem;
+      font-weight: 300;
+    }
+
+    /* Interactive Section */
+    .interactive-zone {
+      margin: 40px 20px;
+    }
+
+    .btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background-color: #ff4757;
+    }
+
+    /* Gallery Section */
+    .gallery-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .gallery-title {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #57606f;
+    }
+
+    /* Wish Section */
+    .message-box {
+      background: white;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .message-box h2 {
+      color: var(--secondary-color);
+      margin-bottom: 15px;
+    }
+
+    .message-box p {
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background: var(--text-color);
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    /* Canvas for Confetti */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <h1>🎉 Happy 12th Birthday! 🎉</h1>
+    <p class="subtitle">To the best sister in the whole world!</p>
+  </header>
+
+  <div class="interactive-zone">
+    <button class="btn" onclick="triggerConfetti()">Press for Birthday Surprise! 🎁</button>
+  </div>
+
+  <div class="message-box">
+    <h2>A Special Birthday Message</h2>
+    <p>
+      Happy 12th Birthday! It feels like just yesterday you were born, and now you're officially 12! 
+      May your whole life be filled with your favorite things, lots of happiness, great memories, and a lot of sweetness. 
+      Keep shining bright! 🌟
+    </p>
+  </div>
+
+  <section class="gallery-container">
+    <h2 class="gallery-title">Memories & Favorite Moments</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="img/11.jpg" alt="Memory 1">
+        <p>Little onee</p>
+      </div>
+      <div class="card">
+        <img src="img/22.jpg" alt="Memory 2">
+        <p>Halfway to 12</p>
+      </div>
+      <div class="card">
+        <img src="img/33.jpg" alt="Memory 3">
+        <p>Almost 12</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with ❤️ for your 12th Birthday
+  </footer>
+
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // Trigger confetti on page load
+    window.onload = () => {
+      triggerConfetti();
+    };
+
+    function triggerConfetti() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+</body>
+</html>
